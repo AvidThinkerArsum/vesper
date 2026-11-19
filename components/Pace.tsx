@@ -54,7 +54,7 @@ export function Pace() {
             ))}
           </Rise>
           <Rise delay={0.5} className="mt-8">
-            <a href="#invitation" className="border-b border-[#1f3328]/40 pb-1 text-[13px]">
+            <a href="#request" className="border-b border-[#1f3328]/40 pb-1 text-[13px]">
               Keep this day ↓
             </a>
           </Rise>

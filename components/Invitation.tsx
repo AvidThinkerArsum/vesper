@@ -5,7 +5,7 @@ import { Rise, Words } from "@/components/ui/Reveal";
 
 export function Invitation() {
   return (
-    <section id="invitation" className="relative overflow-hidden text-[#f2f3ee]">
+    <section id="request" className="relative overflow-hidden text-[#f2f3ee]">
       <img src={PHOTOS.dusk.src} alt={PHOTOS.dusk.alt} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,32,26,0.2),rgba(20,32,26,0.75))]" />
       <div className="relative mx-auto flex min-h-[90vh] max-w-[1600px] flex-col justify-end px-6 pb-16 pt-40 sm:px-10">

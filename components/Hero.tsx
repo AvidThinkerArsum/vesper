@@ -3,7 +3,6 @@
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { PHOTOS } from "@/lib/photos";
-import { Words, Rise } from "@/components/ui/Reveal";
 
 /**
  * The window glass in the bedroom photograph, as % of the image. The roller blind
@@ -88,27 +87,30 @@ export function Hero() {
     my.set(e.clientY / window.innerHeight - 0.5);
   }
 
-  // Solid, dark, slightly heavier type — it sits on mid-toned plywood, not a white wall.
-  const copy = (
+  // First screen: the promise sits over the lake from the very first paint (plain CSS,
+  // no JS needed), then steps aside as the camera pulls back into the room.
+  const introO = useTransform(reveal, [0, 0.3], [1, 0]);
+  const introVis = useTransform(reveal, (v) => (v > 0.32 ? "hidden" : "visible"));
+
+  // Once we're in the room: a quieter second line on the plywood wall, with the same invitation.
+  const wall = (
     <div className="relative">
       <div aria-hidden className="absolute -inset-x-8 -inset-y-10 -z-10 rounded-[40%] bg-[radial-gradient(ellipse_at_center,rgba(245,243,236,0.55),rgba(245,243,236,0)_70%)] blur-xl" />
-      <p className="eyebrow font-semibold text-[#0f1f17]">Vesper · A retreat in the Cascades</p>
-      <h1 className="display mt-4 text-[2.6rem] font-medium leading-[0.95] text-[#0b1a12] sm:text-5xl lg:text-[3.1rem] xl:text-[3.6rem]">
-        <Words text="Where the light" />
-        <br />
-        <Words italic="takes its time." delay={0.15} />
-      </h1>
-      <p className="mt-5 max-w-[260px] text-[13px] font-medium leading-relaxed text-[#0f1f17]">
-        A little closer to the trees. A little further from everything else.
+      <p className="eyebrow font-semibold text-[#0f1f17]">Eleven rooms · one lake</p>
+      <p className="display mt-4 text-[2.2rem] font-medium leading-[0.98] text-[#0b1a12] sm:text-4xl lg:text-[2.6rem] xl:text-[3rem]">
+        A little closer to the trees. <em>A little further from everything else.</em>
       </p>
-      <a href="#retreat" className="mt-6 inline-flex items-center gap-2 border-b border-[#0f1f17]/60 pb-1 text-[13px] font-medium text-[#0f1f17]">
-        The retreat <span className="text-[0.65rem]">↓</span>
+      <p className="mt-5 max-w-[280px] text-[13px] font-medium leading-relaxed text-[#0f1f17]">
+        Three nights or more. Meals, guided photo walks and the gear room are part of every stay.
+      </p>
+      <a href="#request" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0f1f17] px-6 text-[13px] font-medium text-[#eef0e8] transition hover:bg-[#1f3328]">
+        Request a stay <span className="text-[0.65rem]">→</span>
       </a>
     </div>
   );
 
   return (
-    <section id="top" ref={ref} onMouseMove={onMove} className="relative" style={{ height: reduce ? "auto" : "380vh" }}>
+    <section id="top" ref={ref} onMouseMove={onMove} className="relative" style={{ height: reduce ? "auto" : "340vh" }}>
       <div className={`relative overflow-hidden bg-[#0e0f0c] ${reduce ? "h-screen" : "sticky top-0 h-screen"}`}>
         {/* camera: the whole composite scales about the window */}
         <motion.div
@@ -147,18 +149,43 @@ export function Hero() {
         </motion.div>
 
         {/* copy: on the wall (desktop) or over the bed (mobile) — only once we're in the room */}
-        {mobile ? (
+        {reduce ? null : mobile ? (
           <motion.div style={{ opacity: textO, y: textY }} className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(238,240,232,0.92)_40%)] px-6 pb-10 pt-24">
-            {copy}
+            {wall}
           </motion.div>
         ) : (
           <motion.div style={{ opacity: textO, y: textY, left: L.wall.x, top: L.wall.y, width: L.wall.w }} className="absolute">
-            {copy}
+            {wall}
           </motion.div>
         )}
 
+        {/* the promise, on the first screen */}
+        <motion.div
+          style={reduce ? undefined : { opacity: introO, visibility: introVis }}
+          className="absolute inset-0 flex items-end bg-[linear-gradient(180deg,rgba(14,22,18,0.35)_0%,rgba(14,22,18,0)_28%,rgba(14,22,18,0.12)_42%,rgba(14,22,18,0.8)_100%)] text-[#f2f3ee]"
+        >
+          <div className="mx-auto w-full max-w-[1600px] px-6 pb-20 sm:px-10 sm:pb-24">
+            <p className="intro eyebrow font-semibold text-[#f2f3ee]/85">Vesper · A photographic retreat in the Cascades, WA</p>
+            <h1 className="intro display mt-4 max-w-3xl text-[3rem] font-medium leading-[0.95] [animation-delay:80ms] sm:text-6xl lg:text-[5.4rem]">
+              Where the light <em>takes its time.</em>
+            </h1>
+            <p className="intro mt-5 max-w-md text-[15px] leading-relaxed text-[#f2f3ee]/90 [animation-delay:160ms]">
+              Slow stays of three nights or more on a quiet mountain lake. Meals, guided photo walks and a
+              full gear room included, from $340 a night.
+            </p>
+            <div className="intro mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 [animation-delay:240ms]">
+              <a href="#request" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#eef0e8] px-7 text-sm font-medium text-[#1f3328] transition hover:bg-white">
+                Request a stay <span className="text-[0.7rem]">→</span>
+              </a>
+              <a href="#stays" className="inline-flex min-h-11 items-center border-b border-[#f2f3ee]/50 text-[13px] font-medium">
+                See stays &amp; prices
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
         {/* a wordless scroll cue while we're still inside the view */}
-        <motion.div style={{ opacity: cueO }} className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2">
+        <motion.div style={{ opacity: cueO }} className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 sm:flex flex-col items-center gap-2">
           <span className="block h-10 w-px animate-pulse bg-[#f2f3ee]/80" />
         </motion.div>
       </div>
