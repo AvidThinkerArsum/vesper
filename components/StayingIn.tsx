@@ -12,8 +12,8 @@ const CARDS = [
 // "Made for staying in." — two tall photographs: the rooms, the water.
 export function StayingIn() {
   return (
-    <section id="stays" className="bg-[#eef0e8] text-[#1f3328]">
-      <div className="mx-auto max-w-[1600px] px-6 pb-28 sm:px-10 lg:pb-40">
+    <section className="bg-[#eef0e8] text-[#1f3328]">
+      <div className="mx-auto max-w-[1600px] px-6 py-28 sm:px-10 lg:py-40">
         <div className="hairline text-[#1f3328]" />
         <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <p className="eyebrow text-[#1f3328]/60">The art of a slower stay</p>
