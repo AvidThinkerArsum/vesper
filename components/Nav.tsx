@@ -32,7 +32,7 @@ export function Nav() {
         </a>
         <div className="flex items-center gap-7 text-[12px] font-medium">
           <a href="#stays" className="hidden hover:opacity-70 md:inline">Stays &amp; prices</a>
-          <a href="#pace" className="hidden hover:opacity-70 lg:inline">A day, yours</a>
+          <a href="#how" className="hidden hover:opacity-70 lg:inline">How it works</a>
           <a
             href="#request"
             className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full border px-5 text-[12px] font-medium transition ${

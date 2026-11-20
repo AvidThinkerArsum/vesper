@@ -2,6 +2,7 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Art } from "@/components/Art";
 import { Stays } from "@/components/Stays";
+import { HowItWorks } from "@/components/HowItWorks";
 import { StayingIn } from "@/components/StayingIn";
 import { Agenda } from "@/components/Agenda";
 import { Pace } from "@/components/Pace";
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <Art />
       <Stays />
+      <HowItWorks />
       <StayingIn />
       <Agenda />
       <Pace />
