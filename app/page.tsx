@@ -6,6 +6,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { StayingIn } from "@/components/StayingIn";
 import { Agenda } from "@/components/Agenda";
 import { Pace } from "@/components/Pace";
+import { GuestNotes } from "@/components/GuestNotes";
 import { Invitation } from "@/components/Invitation";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
       <StayingIn />
       <Agenda />
       <Pace />
+      <GuestNotes />
       <Invitation />
     </main>
   );
