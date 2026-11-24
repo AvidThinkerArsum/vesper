@@ -31,8 +31,14 @@ export function Art() {
             <Words text="to doing" italic="very little." delay={0.15} />
           </h2>
           <Rise delay={0.35} className="mt-10 max-w-md space-y-5 text-[15px] leading-relaxed text-[#1f3328]/75">
-            <p>A long breakfast. Pine in the air after rain. The kind of afternoon that doesn&apos;t need a plan.</p>
-            <p>We&apos;re imagining Vesper around these small, expansive things. Thoughtful rooms, wild surroundings, and time that feels like your own.</p>
+            <p>
+              Vesper is eleven rooms on a quiet lake in the Washington Cascades, for photographers and for people who
+              simply like to look.
+            </p>
+            <p>
+              A guide takes you out at first and last light, when the mist is doing something worth seeing. In between:
+              a long breakfast, pine in the air after rain, and an afternoon that doesn&apos;t need a plan.
+            </p>
           </Rise>
           <Rise delay={0.5} className="display mt-8 text-xl italic text-[#1f3328]/80">
             From the mountains, with care.

@@ -29,7 +29,8 @@ export function Invitation() {
         </div>
         <div className="mt-20 flex flex-col gap-2 border-t border-white/15 pt-6 text-[11px] text-[#f2f3ee]/55 sm:flex-row sm:items-center sm:justify-between">
           <span>
-            Vesper is a fictional retreat built as a design study. Photographs via{" "}
+            Vesper is a fictional retreat made as a design study: prices, guest notes and details are sample content, and
+            the form sends nothing. Photographs via{" "}
             {Object.values(PHOTOS).map((p, i) => (
               <span key={p.id}>
                 <a href={p.page} target="_blank" rel="noreferrer" className="underline decoration-white/30 hover:decoration-white">

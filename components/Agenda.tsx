@@ -25,9 +25,9 @@ export function Agenda() {
             <Words italic="Nothing." delay={0.25} />
           </h2>
           <Rise delay={0.5} className="mt-8 text-[14px] leading-relaxed text-[#f2f3ee]/85">
-            Water, warmth, and a view.
+            Well, a walk at first light, if you like.
             <br />
-            Stay until you lose track of time.
+            Then water, warmth and a view until dinner.
           </Rise>
         </div>
       </div>

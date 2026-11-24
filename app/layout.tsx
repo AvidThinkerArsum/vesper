@@ -12,8 +12,9 @@ const cormorant = Cormorant_Garamond({
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Vesper — A retreat in the Cascades",
-  description: "A fictional retreat. Eleven rooms, a lake, and time that feels like your own.",
+  title: "Vesper — A photographic retreat in the Cascades",
+  description:
+    "Slow stays of three nights or more on a quiet lake in the Washington Cascades. Meals, guided photo walks and a gear room included, from $340 a night. A fictional retreat, made as a design study.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
