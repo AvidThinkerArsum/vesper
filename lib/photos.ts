@@ -13,4 +13,9 @@ export const PHOTOS = {
   dusk: { name: "dusk", id: "14871683", src: cdn("14871683"), page: "https://www.pexels.com/photo/14871683/", alt: "Mist over a lake at sunset" },
 } as const;
 
+// Responsive sources from the same CDN, so phones don't download 2400px photographs.
+export const srcSet = (id: string, widths = [640, 960, 1280, 1600, 2400]) =>
+  widths.map((w) => `${cdn(id, w)} ${w}w`).join(", ");
+export const sized = (id: string, w: number) => cdn(id, w);
+
 export type PhotoKey = keyof typeof PHOTOS;

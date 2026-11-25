@@ -2,7 +2,8 @@
 
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { PHOTOS } from "@/lib/photos";
+import { preconnect } from "react-dom";
+import { PHOTOS, sized, srcSet } from "@/lib/photos";
 
 /**
  * The window glass in the bedroom photograph, as % of the image. The roller blind
@@ -35,14 +36,21 @@ export function Hero() {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const reduce = useReducedMotion();
   const [vp, setVp] = useState({ w: 1440, h: 900 });
+  preconnect("https://images.pexels.com");
   const [img, setImg] = useState({ w: 1400, h: 1000 });
+  // The room only matters once the camera pulls back, so it loads after the first paint,
+  // at a width that suits the screen. The lake (first screen) is in the HTML with high priority.
+  const [roomSrc, setRoomSrc] = useState<string | null>(null);
   useEffect(() => {
     const on = () => setVp({ w: window.innerWidth, h: window.innerHeight });
     on();
     window.addEventListener("resize", on);
     const probe = new Image();
     probe.onload = () => setImg({ w: probe.naturalWidth, h: probe.naturalHeight });
-    probe.src = PHOTOS.bedroom.src;
+    const w = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+    const src = sized(PHOTOS.bedroom.id, w <= 900 ? 1280 : w <= 1700 ? 1920 : 2400);
+    probe.src = src;
+    setRoomSrc(src);
     return () => window.removeEventListener("resize", on);
   }, []);
   const mobile = vp.w < 768;
@@ -111,7 +119,7 @@ export function Hero() {
 
   return (
     <section id="top" ref={ref} onMouseMove={onMove} className="relative" style={{ height: reduce ? "auto" : "340vh" }}>
-      <div className={`relative overflow-hidden bg-[#0e0f0c] ${reduce ? "h-screen" : "sticky top-0 h-screen"}`}>
+      <div className={`relative overflow-hidden bg-[linear-gradient(180deg,#a9b4bb_0%,#8d9aa0_38%,#3d4f45_52%,#2a3a33_70%,#1c2723_100%)] ${reduce ? "h-screen" : "sticky top-0 h-screen"}`}>
         {/* camera: the whole composite scales about the window */}
         <motion.div
           style={reduce ? undefined : { x, y, scale, transformOrigin: `${L.cx}px ${L.cy}px` }}
@@ -121,6 +129,10 @@ export function Hero() {
           <div className="absolute overflow-hidden" style={{ left: L.win.x, top: L.win.y, width: L.win.w, height: L.win.h }}>
             <motion.img
               src={PHOTOS.lake.src}
+              srcSet={srcSet(PHOTOS.lake.id)}
+              sizes="100vw"
+              fetchPriority="high"
+              decoding="async"
               alt={PHOTOS.lake.alt}
               style={{ x: lakeX, y: lakeY, scale: 1.14 }}
               className="h-full w-full object-cover object-[50%_45%]"
@@ -143,7 +155,11 @@ export function Hero() {
                   <polygon points={GLASS.map((p) => p.join(",")).join(" ")} fill="#000" />
                 </mask>
               </defs>
-              <image href={PHOTOS.bedroom.src} width="100" height="100" preserveAspectRatio="none" mask={`url(#${id}-glass)`} />
+              {roomSrc ? (
+                <image href={roomSrc} width="100" height="100" preserveAspectRatio="none" mask={`url(#${id}-glass)`} />
+              ) : (
+                <rect width="100" height="100" fill="#8a6f55" mask={`url(#${id}-glass)`} />
+              )}
             </svg>
           </motion.div>
         </motion.div>

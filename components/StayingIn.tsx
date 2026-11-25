@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PHOTOS } from "@/lib/photos";
+import { PHOTOS, srcSet } from "@/lib/photos";
 import { Rise, Words } from "@/components/ui/Reveal";
 
 const CARDS = [
@@ -28,8 +28,8 @@ export function StayingIn() {
           {CARDS.map((c, i) => (
             <Rise key={c.title} delay={i * 0.15} className={i === 1 ? "md:mt-20" : ""}>
               <motion.figure whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 160, damping: 20 }} className="group">
-                <div className="relative aspect-[4/3] overflow-hidden shadow-[0_40px_80px_-40px_rgba(31,51,40,0.45)]">
-                  <img src={c.photo.src} alt={c.photo.alt} className="h-full w-full object-cover transition duration-[1400ms] group-hover:scale-[1.04]" />
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#cfd8d0] shadow-[0_40px_80px_-40px_rgba(31,51,40,0.45)]">
+                  <img src={c.photo.src} srcSet={srcSet(c.photo.id, [640, 960, 1280, 1600])} sizes="(min-width: 768px) 50vw, 100vw" loading="lazy" decoding="async" alt={c.photo.alt} className="h-full w-full object-cover transition duration-[1400ms] group-hover:scale-[1.04]" />
                 </div>
                 <figcaption className="mt-4 flex items-center justify-between text-[12px]">
                   <span>{c.title}</span>

@@ -1,13 +1,13 @@
 "use client";
 
-import { PHOTOS } from "@/lib/photos";
+import { PHOTOS, srcSet } from "@/lib/photos";
 import { Rise, Words } from "@/components/ui/Reveal";
 import { RequestForm } from "@/components/RequestForm";
 
 export function Invitation() {
   return (
-    <section id="request" className="relative scroll-mt-16 overflow-hidden text-[#f2f3ee]">
-      <img src={PHOTOS.dusk.src} alt={PHOTOS.dusk.alt} className="absolute inset-0 h-full w-full object-cover" />
+    <section id="request" className="relative scroll-mt-16 overflow-hidden bg-[#3a3f3a] text-[#f2f3ee]">
+      <img src={PHOTOS.dusk.src} srcSet={srcSet(PHOTOS.dusk.id)} sizes="100vw" loading="lazy" decoding="async" alt={PHOTOS.dusk.alt} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,32,26,0.2),rgba(20,32,26,0.75))]" />
       <div className="relative mx-auto flex max-w-[1600px] flex-col px-6 pb-16 pt-32 sm:px-10 lg:pt-40">
         <div className="grid grid-cols-1 items-end gap-14 lg:grid-cols-12">

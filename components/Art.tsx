@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { PHOTOS } from "@/lib/photos";
+import { PHOTOS, srcSet } from "@/lib/photos";
 import { Rise, Words } from "@/components/ui/Reveal";
 
 // "There is an art to doing very little." — copy left, breakfast by the window right.
@@ -46,9 +46,13 @@ export function Art() {
         </div>
         <div className="lg:col-span-5">
           <Rise delay={0.2}>
-            <motion.figure style={{ y }} className="relative mx-auto aspect-[4/5] max-w-[440px] overflow-hidden shadow-[0_40px_80px_-40px_rgba(31,51,40,0.45)]">
+            <motion.figure style={{ y }} className="relative mx-auto aspect-[4/5] max-w-[440px] overflow-hidden bg-[#cfd8d0] shadow-[0_40px_80px_-40px_rgba(31,51,40,0.45)]">
               <motion.img
                 src={PHOTOS.breakfast.src}
+                srcSet={srcSet(PHOTOS.breakfast.id, [640, 960, 1280])}
+                sizes="(min-width: 1024px) 440px, 90vw"
+                loading="lazy"
+                decoding="async"
                 alt={PHOTOS.breakfast.alt}
                 style={{ y: imgY }}
                 className="absolute inset-[-8%_0] h-[116%] w-full object-cover"
