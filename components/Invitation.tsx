@@ -27,19 +27,25 @@ export function Invitation() {
             <RequestForm />
           </div>
         </div>
-        <div className="mt-20 flex flex-col gap-2 border-t border-white/15 pt-6 text-[11px] text-[#f2f3ee]/55 sm:flex-row sm:items-center sm:justify-between">
-          <span>
+        <div className="mt-20 flex flex-col gap-2 border-t border-white/15 pt-6 text-[11px] text-[#f2f3ee]/75 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-3xl">
             Vesper is a fictional retreat made as a design study: prices, guest notes and details are sample content, and
-            the form sends nothing. Photographs via{" "}
-            {Object.values(PHOTOS).map((p, i) => (
-              <span key={p.id}>
-                <a href={p.page} target="_blank" rel="noreferrer" className="underline decoration-white/30 hover:decoration-white">
-                  Pexels
+            the form sends nothing.
+            <span className="mt-1 flex flex-wrap items-center gap-x-3">
+              <span>Photographs on Pexels:</span>
+              {Object.values(PHOTOS).map((p) => (
+                <a
+                  key={p.id}
+                  href={p.page}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center underline decoration-white/30 underline-offset-4 hover:decoration-white"
+                >
+                  {p.name}
                 </a>
-                {i < Object.values(PHOTOS).length - 1 ? ", " : "."}
-              </span>
-            ))}
-          </span>
+              ))}
+            </span>
+          </div>
           <span className="eyebrow">The art of a slower stay</span>
         </div>
       </div>

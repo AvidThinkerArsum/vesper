@@ -45,7 +45,8 @@ export function Pace() {
               <button
                 key={m}
                 onClick={() => setMood(m)}
-                className={`rounded-full border px-5 py-2.5 text-[13px] transition ${
+                aria-pressed={m === mood}
+                className={`min-h-11 rounded-full border px-5 text-[13px] transition ${
                   m === mood ? "border-[#1f3328] bg-[#1f3328] text-[#eef0e8]" : "border-[#1f3328]/25 hover:border-[#1f3328]"
                 }`}
               >
