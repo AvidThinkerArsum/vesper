@@ -21,29 +21,33 @@ export function Words({
     ...(text ? text.split(" ") : []).map((w) => ({ w, em: false })),
     ...(italic ? italic.split(" ") : []).map((w) => ({ w, em: true })),
   ];
+  // Screen readers get one plain copy; the animated, word-split copy is hidden from them.
   return (
-    <motion.span
-      className={className}
-      aria-label={`${text ?? ""} ${italic ?? ""}`.trim()}
-      initial={reduce ? "show" : "hidden"}
-      whileInView="show"
-      viewport={{ once: true, margin: "-10% 0px" }}
-    >
-      {words.map(({ w, em }, i) => (
-        <span key={i}>
-          <span className="inline-block overflow-hidden align-bottom pb-[0.1em] -mb-[0.1em]">
-            <motion.span
-              className="inline-block"
-              variants={{ hidden: { y: "110%", opacity: 0 }, show: { y: 0, opacity: 1 } }}
-              transition={{ duration: 0.7, delay: delay + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {em ? <em>{w}</em> : w}
-            </motion.span>
+    <>
+      <span className="sr-only">{`${text ?? ""} ${italic ?? ""}`.trim()}</span>
+      <motion.span
+        className={className}
+        aria-hidden
+        initial={reduce ? "show" : "hidden"}
+        whileInView="show"
+        viewport={{ once: true, margin: "-10% 0px" }}
+      >
+        {words.map(({ w, em }, i) => (
+          <span key={i}>
+            <span className="inline-block overflow-hidden align-bottom pb-[0.1em] -mb-[0.1em]">
+              <motion.span
+                className="inline-block"
+                variants={{ hidden: { y: "110%", opacity: 0 }, show: { y: 0, opacity: 1 } }}
+                transition={{ duration: 0.7, delay: delay + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {em ? <em>{w}</em> : w}
+              </motion.span>
+            </span>
+            {i < words.length - 1 ? " " : null}
           </span>
-          {i < words.length - 1 ? " " : null}
-        </span>
-      ))}
-    </motion.span>
+        ))}
+      </motion.span>
+    </>
   );
 }
 

@@ -148,7 +148,7 @@ export function Hero() {
           {/* the room, with the glass cut out. Positioned by a div: framer-motion does not
               update left/top/width/height on SVG elements after first render. */}
           <motion.div style={{ x: roomX, y: roomY, left: L.ox, top: L.oy, width: L.w, height: L.h }} className="absolute">
-            <svg className="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <svg role="img" aria-label={PHOTOS.bedroom.alt} className="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
               <defs>
                 <mask id={`${id}-glass`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
                   <rect width="100" height="100" fill="#fff" />

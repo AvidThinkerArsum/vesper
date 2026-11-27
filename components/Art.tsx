@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { PHOTOS, srcSet } from "@/lib/photos";
 import { Rise, Words } from "@/components/ui/Reveal";
@@ -9,15 +9,16 @@ import { Rise, Words } from "@/components/ui/Reveal";
 export function Art() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const reduce = useReducedMotion();
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [50, -50]);
+  const imgY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-6%", "6%"]);
 
   return (
     <section id="retreat" ref={ref} className="bg-[#eef0e8] text-[#1f3328]">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-16 px-6 py-28 sm:px-10 lg:grid-cols-12 lg:py-40">
         <div className="lg:col-span-1">
           <Rise>
-            <svg viewBox="0 0 40 40" className="h-10 w-10 text-[#1f3328]">
+            <svg aria-hidden viewBox="0 0 40 40" className="h-10 w-10 text-[#1f3328]">
               {[0, 45, 90, 135].map((a) => (
                 <line key={a} x1="20" y1="2" x2="20" y2="38" stroke="currentColor" strokeWidth="1.4" transform={`rotate(${a} 20 20)`} />
               ))}

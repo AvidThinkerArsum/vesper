@@ -8,20 +8,26 @@ import { Agenda } from "@/components/Agenda";
 import { Pace } from "@/components/Pace";
 import { GuestNotes } from "@/components/GuestNotes";
 import { Invitation } from "@/components/Invitation";
+import { MotionPrefs } from "@/components/MotionPrefs";
 
 export default function Home() {
   return (
-    <main>
+    <MotionPrefs>
+      <a href="#request" className="skip-link">
+        Skip to the stay request form
+      </a>
       <Nav />
-      <Hero />
-      <Art />
-      <Stays />
-      <HowItWorks />
-      <StayingIn />
-      <Agenda />
-      <Pace />
-      <GuestNotes />
-      <Invitation />
-    </main>
+      <main>
+        <Hero />
+        <Art />
+        <Stays />
+        <HowItWorks />
+        <StayingIn />
+        <Agenda />
+        <Pace />
+        <GuestNotes />
+        <Invitation />
+      </main>
+    </MotionPrefs>
   );
 }

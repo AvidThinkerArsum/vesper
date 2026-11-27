@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { PHOTOS, srcSet } from "@/lib/photos";
 import { Rise, Words } from "@/components/ui/Reveal";
@@ -9,7 +9,8 @@ import { Rise, Words } from "@/components/ui/Reveal";
 export function Agenda() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+  const reduce = useReducedMotion();
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-10%", "10%"]);
 
   return (
     <section ref={ref} className="relative h-[110vh] overflow-hidden bg-[#55635c] text-[#f2f3ee]">
