@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const STAYS = ["A lake room", "The loft with the long view", "The slow week", "Not sure yet"] as const;
 const MIN_NIGHTS: Record<string, number> = { "The slow week": 6 };
@@ -32,16 +32,18 @@ function validate(f: Fields, today: string): Errors {
 }
 
 // A real-feeling request form that sends nothing anywhere: Vesper is fictional.
+const noopSubscribe = () => () => {};
+
 export function RequestForm() {
   const [f, setF] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<Fields | null>(null);
-  const [today, setToday] = useState("");
+  // Today's date is only known in the browser, so the static HTML renders it empty.
+  const today = useSyncExternalStore(noopSubscribe, () => iso(new Date()), () => "");
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setToday(iso(new Date()));
     // "Request this stay" buttons elsewhere on the page preselect their stay.
     const onClick = (ev: MouseEvent) => {
       const el = (ev.target as HTMLElement | null)?.closest<HTMLElement>("[data-stay]");
