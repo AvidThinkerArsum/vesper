@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preconnect } from "react-dom";
 import { PHOTOS, sized, srcSet } from "@/lib/photos";
 
@@ -31,28 +31,35 @@ const GLASS_BOX = { x: 27.5, y: 26.6, w: 50.5, h: 55.9 };
 // The plain plywood wall left of the window, where the copy lands (desktop).
 const WALL = { x: 3, y: 30, w: 21.5 };
 
+const noopSubscribe = () => () => {};
+function subscribeResize(cb: () => void) {
+  window.addEventListener("resize", cb);
+  return () => window.removeEventListener("resize", cb);
+}
+
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const reduce = useReducedMotion();
-  const [vp, setVp] = useState({ w: 1440, h: 900 });
+  const vpW = useSyncExternalStore(subscribeResize, () => window.innerWidth, () => 1440);
+  const vpH = useSyncExternalStore(subscribeResize, () => window.innerHeight, () => 900);
+  const vp = useMemo(() => ({ w: vpW, h: vpH }), [vpW, vpH]);
   preconnect("https://images.pexels.com");
   const [img, setImg] = useState({ w: 1400, h: 1000 });
   // The room only matters once the camera pulls back, so it loads after the first paint,
   // at a width that suits the screen. The lake (first screen) is in the HTML with high priority.
-  const [roomSrc, setRoomSrc] = useState<string | null>(null);
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const roomSrc = useMemo(() => {
+    if (!hydrated) return null;
+    const w = vpW * Math.min(window.devicePixelRatio || 1, 2);
+    return sized(PHOTOS.bedroom.id, w <= 900 ? 1280 : w <= 1700 ? 1920 : 2400);
+  }, [hydrated, vpW]);
   useEffect(() => {
-    const on = () => setVp({ w: window.innerWidth, h: window.innerHeight });
-    on();
-    window.addEventListener("resize", on);
+    if (!roomSrc) return;
     const probe = new Image();
     probe.onload = () => setImg({ w: probe.naturalWidth, h: probe.naturalHeight });
-    const w = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
-    const src = sized(PHOTOS.bedroom.id, w <= 900 ? 1280 : w <= 1700 ? 1920 : 2400);
-    probe.src = src;
-    setRoomSrc(src);
-    return () => window.removeEventListener("resize", on);
-  }, []);
+    probe.src = roomSrc;
+  }, [roomSrc]);
   const mobile = vp.w < 768;
 
   // Where the room photograph lands when it covers the viewport (object-fit: cover).
