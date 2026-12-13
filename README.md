@@ -9,8 +9,17 @@ Design study: a Serein-style hospitality landing page. The page opens on a photo
 ## Run
 
 ```bash
-npm run dev -- -p 3003
+npm install
+npm run dev -- -p 3003   # development server
+npm run lint             # eslint
+npm run build            # static export to out/
 ```
+
+Set `GITHUB_PAGES=true` when building to get the `/vesper` base path used on GitHub Pages (the workflow does this on every push to `main`).
+
+## Before the December upgrade
+
+`git checkout pre-upgrade` shows the page as it was before the December upgrade (copy, phone layout, image loading, accessibility and lint fixes). `git checkout main` returns to the current version.
 
 ## How the hero works
 
